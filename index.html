@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Plataforma de Empleabilidad y Desarrollo Profesional</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE COLORES 60 - 30 - 10 & TOKENS DE ACCESIBILIDAD
+       60% Dominante (Fondos): Gris Nube Claro (#F4F6F9)
+       30% Secundario (Menús, Encabezados, Tarjetas): Azul Institucional Profundo (#1E3A5F) / Blanco Puro (#FFFFFF)
+       10% Acento (Botones clave, Estados activos, Alertas): Ámbar Dorado (#D97706) / Azul Vibrante (#2563EB)
+       ========================================================================== */
+    :root {
+      --color-bg-60: #F4F6F9;
+      --color-surface-30: #FFFFFF;
+      --color-header-30: #1E3A5F;
+      --color-header-30-dark: #152A45;
+      --color-accent-10: #D97706;
+      --color-accent-10-hover: #B45309;
+      --color-primary-btn: #1D4ED8;
+      --color-primary-btn-hover: #1E40AF;
+      --color-text-main: #0F172A;
+      --color-text-muted: #475569;
+      --color-border: #CBD5E1;
+      --color-success: #047857;
+      --color-success-bg: #ECFDF5;
+      --color-warning: #B45309;
+      --color-warning-bg: #FFFBEB;
+      --color-visited-bg: #EEF2FF;
+      --color-visited-border: #6366F1;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.10);
+      --focus-ring: 3px solid #D97706;
+    }
+
+    /* Modo Alto Contraste / Tamaño de texto accesible (Diseño Inclusivo) */
+    body.high-contrast {
+      --color-bg-60: #FFFFFF;
+      --color-surface-30: #FFFFFF;
+      --color-header-30: #000000;
+      --color-text-main: #000000;
+      --color-text-muted: #1E293B;
+      --color-border: #000000;
+    }
+
+    body.large-text {
+      font-size: 112.5%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--color-bg-60);
+      color: var(--color-text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Accesibilidad: Enlace saltar al contenido */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 16px;
+      background: var(--color-accent-10);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-weight: 700;
+      border-radius: 6px;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 12px;
+      outline: 3px solid #000;
+    }
+
+    *:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       ENCABEZADO GLOBAL & NAVEGACIÓN DE SEGMENTOS (30% SECUNDARIO)
+       ========================================================================== */
+    header.topbar {
+      background-color: var(--color-header-30);
+      color: #FFFFFF;
+      padding: 0.85rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: var(--color-accent-10);
+      color: #FFFFFF;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      display: block;
+    }
+
+    /* Pestañas de los 3 Segmentos */
+    nav.segment-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--color-header-30-dark);
+      padding: 0.35rem;
+      border-radius: 12px;
+    }
+
+    .segment-tab {
+      background: transparent;
+      color: #E2E8F0;
+      border: 1px solid transparent;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .segment-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    /* 10% Acento en estado activo */
+    .segment-tab[aria-selected="true"] {
+      background-color: var(--color-accent-10);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Controles de accesibilidad e inclusión */
+    .a11y-controls {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .btn-a11y {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-a11y:hover, .btn-a11y[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--color-header-30);
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL (60% DOMINANTE)
+       ========================================================================== */
+    main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .screen-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner de contexto del segmento */
+    .segment-banner {
+      background: var(--color-surface-30);
+      border-left: 6px solid var(--color-header-30);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .segment-banner h2 {
+      font-size: 1.35rem;
+      color: var(--color-header-30);
+      margin-bottom: 0.25rem;
+    }
+
+    .segment-banner p {
+      color: var(--color-text-muted);
+      font-size: 0.92rem;
+    }
+
+    .hci-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .hci-pill {
+      background: #E2E8F0;
+      color: #1E293B;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Grid principal de 2 columnas (Contenido + Panel lateral / IA) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tarjetas (30% Secundario) */
+    .card {
+      background: var(--color-surface-30);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.2rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--color-border);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--color-header-30);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Botones (10% Acento & Primarios) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-accent {
+      background-color: var(--color-accent-10);
+      color: #FFFFFF;
+    }
+    .btn-accent:hover {
+      background-color: var(--color-accent-10-hover);
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary-btn);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background-color: var(--color-primary-btn-hover);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--color-header-30);
+      border-color: var(--color-border);
+    }
+    .btn-outline:hover {
+      background-color: #F1F5F9;
+      border-color: var(--color-header-30);
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    /* Formularios y filtros */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #F8FAFC;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      margin-bottom: 1rem;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-header-30);
+    }
+
+    input[type="text"],
+    input[type="range"],
+    select {
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--color-border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: #FFFFFF;
+      color: var(--color-text-main);
+    }
+
+    /* ==========================================================================
+       COMPONENTE SIMULACIÓN DE IA (EXPLÍCITO, TRANSPARENTE Y CONTROLABLE)
+       ========================================================================== */
+    .ai-box {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+      border: 2px solid var(--color-accent-10);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--color-accent-10);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .ai-suggestion-item {
+      background: #FFFFFF;
+      border: 1px solid #FCD34D;
+      border-radius: 8px;
+      padding: 0.8rem;
+      margin-top: 0.7rem;
+    }
+
+    .ai-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       ESTILOS ESPECÍFICOS SEGMENTO 1: ESTUDIANTES UNIVERSITARIOS
+       ========================================================================== */
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .job-item {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    /* Reconocer antes que recordar: enlaces/cursos visitados cambian de tono */
+    .job-item.visited, .course-item.visited {
+      background-color: var(--color-visited-bg);
+      border-color: var(--color-visited-border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .tag-blue { background: #DBEAFE; color: #1E40AF; }
+    .tag-green { background: #D1FAE5; color: #065F46; }
+    .tag-amber { background: #FEF3C7; color: #92400E; }
+
+    .trust-indicator {
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--color-success);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       ESTILOS ESPECÍFICOS SEGMENTO 2: PROFESIONALES CON EXPERIENCIA
+       ========================================================================== */
+    .compare-table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    table.compare-table th,
+    table.compare-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    table.compare-table th {
+      background: var(--color-header-30);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .fav-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .fav-urgent {
+      border-left: 5px solid var(--color-accent-10);
+      background: #FFFBEB;
+    }
+
+    .chat-window {
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: #F8FAFC;
+      height: 210px;
+      overflow-y: auto;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0.65rem 0;
+      font-size: 0.85rem;
+    }
+
+    .chat-msg {
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      max-width: 88%;
+    }
+    .chat-msg.bot {
+      background: #E2E8F0;
+      color: #0F172A;
+      align-self: flex-start;
+    }
+    .chat-msg.user {
+      background: var(--color-header-30);
+      color: #FFFFFF;
+      align-self: flex-end;
+    }
+
+    /* ==========================================================================
+       ESTILOS ESPECÍFICOS SEGMENTO 3: CAMBIO DE SECTOR LABORAL
+       ========================================================================== */
+    .progress-bar-container {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.6rem 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--color-accent-10);
+      width: 100%;
+      transition: width 0.5s ease;
+    }
+
+    .keyword-btn {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px dashed #D97706;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .keyword-btn:hover {
+      background: #FDE68A;
+    }
+
+    .keyword-glossary-card {
+      background: #EFF6FF;
+      border: 1px solid #93C5FD;
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-top: 0.6rem;
+      font-size: 0.86rem;
+    }
+
+    .company-history-drawer {
+      background: #F8FAFC;
+      border-top: 1px solid var(--color-border);
+      padding-top: 0.75rem;
+      margin-top: 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    /* Notificación Toast (Visibilidad del estado del sistema) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--color-header-30);
+      color: #FFFFFF;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      border-left: 5px solid var(--color-accent-10);
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      font-size: 0.9rem;
+      max-width: 380px;
+      display: none;
+    }
+    .toast.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* Modal simple accesible */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 500;
+    }
+    .modal-backdrop.open {
+      display: grid;
+    }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-md);
+      border-top: 6px solid var(--color-accent-10);
+    }
+
+    footer {
+      background: var(--color-header-30);
+      color: #CBD5E1;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.82rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ENCABEZADO GLOBAL (30% Secundario) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">CE</div>
+        <div class="brand-text">
+          <h1>Conecta Empleo</h1>
+          <span>Empleabilidad, Capacitación y Desarrollo Profesional · Perú</span>
+        </div>
+      </div>
+
+      <!-- Navegación entre las 3 pantallas (Segmentos) -->
+      <nav class="segment-nav" role="tablist" aria-label="Segmentos de público objetivo">
+        <button class="segment-tab" role="tab" id="tab-seg1" aria-selected="true" aria-controls="panel-seg1" onclick="switchSegment('seg1')">
+          🎓 1. Estudiantes Universitarios
+        </button>
+        <button class="segment-tab" role="tab" id="tab-seg2" aria-selected="false" aria-controls="panel-seg2" onclick="switchSegment('seg2')">
+          💼 2. Profesionales con Experiencia
+        </button>
+        <button class="segment-tab" role="tab" id="tab-seg3" aria-selected="false" aria-controls="panel-seg3" onclick="switchSegment('seg3')">
+          🔄 3. Cambio de Sector Laboral
+        </button>
+      </nav>
+
+      <!-- Controles de Diseño Inclusivo -->
+      <div class="a11y-controls" aria-label="Opciones de accesibilidad">
+        <button class="btn-a11y" id="btn-contrast" aria-pressed="false" onclick="toggleContrast()" title="Alternar alto contraste">
+          🌗 Contraste
+        </button>
+        <button class="btn-a11y" id="btn-textsize" aria-pressed="false" onclick="toggleTextSize()" title="Aumentar tamaño de letra">
+          🔤 Texto +
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ========================================================================
+         PANTALLA 1: SEGMENTO 1 — ESTUDIANTES UNIVERSITARIOS
+         ======================================================================== -->
+    <section id="panel-seg1" class="screen-section active" role="tabpanel" aria-labelledby="tab-seg1">
+      <div class="segment-banner">
+        <div>
+          <h2>Segmento 1: Estudiantes Universitarios</h2>
+          <p>Primer empleo sin experiencia previa, empresas con alta contratación de tu universidad y rutas de cursos gratuitos/certificados.</p>
+        </div>
+        <div class="hci-pills">
+          <span class="hci-pill">AI: Objetos, Opciones, Revelación</span>
+          <span class="hci-pill">Usabilidad: Reconocer antes que recordar</span>
+          <span class="hci-pill">Inclusivo: Deja al usuario mandar</span>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Columna Principal -->
+        <div>
+          <!-- Filtros / Opciones de búsqueda -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🔍 Oportunidades para tu Perfil Universitario</h3>
+              <button class="btn btn-outline btn-sm" onclick="openHelpModal('seg1')">❓ Ayuda y estado de enlaces</button>
+            </div>
+
+            <div class="filter-bar">
+              <div class="form-group">
+                <label for="s1-uni">Afinidad Universitaria</label>
+                <select id="s1-uni" onchange="filterSeg1()">
+                  <option value="todas">Todas las universidades (UPC, PUCP, UNMSM, UTEC)</option>
+                  <option value="UPC">Compañeros de UPC (Alta tasa de ingreso)</option>
+                  <option value="PUCP">Compañeros de PUCP</option>
+                  <option value="UNMSM">Compañeros de UNMSM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s1-exp">Requisito de Experiencia</label>
+                <select id="s1-exp" onchange="filterSeg1()">
+                  <option value="todos">Todos los niveles</option>
+                  <option value="sin-exp">Solo Sin Experiencia / Primer Empleo</option>
+                  <option value="practicas">Prácticas Preprofesionales</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s1-career">Carrera / Área</label>
+                <input type="text" id="s1-career" placeholder="Ej. Software, Diseño UX, Datos..." oninput="filterSeg1()" />
+              </div>
+            </div>
+
+            <div id="s1-jobs-list" class="uni-grid" aria-live="polite"></div>
+          </div>
+
+          <!-- Apartado de Cursos y Habilidades (Objetos con ciclo de vida, costo y beneficios) -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📚 Cursos y Certificaciones Recomendadas (Ciclo de Vida y Costo)</h3>
+              <span class="tag tag-amber">Los cursos visitados cambian de tono para facilitar reconocimiento</span>
+            </div>
+            <div id="s1-courses-list" class="uni-grid"></div>
+          </div>
+        </div>
+
+        <!-- Columna Lateral: Revelación progresiva + Simulación de IA -->
+        <aside>
+          <!-- Principio Revelación -->
+          <div class="card" style="border-left: 5px solid var(--color-primary-btn);">
+            <h3 class="card-title" style="margin-bottom: 0.4rem;">💡 Aprende a tu ritmo</h3>
+            <p style="font-size: 0.86rem; color: var(--color-text-muted); margin-bottom: 0.7rem;">
+              Anticipa los requisitos de tu primer empleo: completa micro-cursos gratuitos antes de postular.
+            </p>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('s1-courses-list').scrollIntoView({behavior:'smooth'})">
+              Explorar rutas de aprendizaje ↓
+            </button>
+          </div>
+
+          <!-- Simulación de IA: Recomendador Inteligente -->
+          <div class="ai-box" aria-label="Simulación de IA: Recomendador Inteligente">
+            <span class="ai-badge">🤖 Simulación de IA · Recomendador Inteligente</span>
+            <p style="font-size: 0.86rem; color: var(--color-text-main); margin-bottom: 0.65rem;">
+              Analiza tu carrera (<strong>Ing. de Software / Sistemas</strong>), historial de visitas y compañeros egresados para sugerir vacantes y cursos.
+            </p>
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom: 0.6rem;">
+              <button class="btn btn-accent btn-sm" onclick="runSeg1AI()">⚡ Iniciar análisis de perfil</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleSeg1AIConfig()">⚙️ Ajustar criterios</button>
+            </div>
+
+            <!-- Panel de ajuste de criterios (Control del usuario) -->
+            <div id="s1-ai-config" style="display:none; background:#FFFFFF; padding:0.7rem; border-radius:8px; border:1px solid var(--color-border); margin-bottom:0.6rem;">
+              <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:0.3rem;">Prioridad de recomendación:</label>
+              <select id="s1-ai-criteria" style="width:100%; margin-bottom:0.4rem;">
+                <option value="remoto">Modalidad Híbrida / Remota en Lima</option>
+                <option value="sueldo">Subvención mayor a S/ 1,300</option>
+                <option value="certificacion">Incluye certificación gratuita</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="runSeg1AI()">Aplicar ajuste</button>
+            </div>
+
+            <div id="s1-ai-output" aria-live="polite">
+              <p style="font-size: 0.82rem; color: var(--color-text-muted);">
+                Presiona <strong>"Iniciar análisis de perfil"</strong> para generar sugerencias personalizadas que podrás aceptar o rechazar.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PANTALLA 2: SEGMENTO 2 — PROFESIONALES CON EXPERIENCIA
+         ======================================================================== -->
+    <section id="panel-seg2" class="screen-section" role="tabpanel" aria-labelledby="tab-seg2">
+      <div class="segment-banner">
+        <div>
+          <h2>Segmento 2: Profesionales con Experiencia</h2>
+          <p>Comparador multiparamétrico (salario en S/, modalidad, crecimiento), gestión de Favoritos con alertas de cierre y ofertas afines a tu trayectoria.</p>
+        </div>
+        <div class="hci-pills">
+          <span class="hci-pill">AI: Objetos, Opciones, Revelación</span>
+          <span class="hci-pill">Usabilidad: Visibilidad del estado</span>
+          <span class="hci-pill">Interacción: Autonomía y Simplicidad</span>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Columna Principal -->
+        <div>
+          <!-- Ofertas afines al sector + Filtro gradual de salario -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📊 Ofertas Afines a tu Trayectoria Profesional</h3>
+              <button class="btn btn-outline btn-sm" onclick="openHelpModal('seg2')">🔔 Configurar notificaciones push</button>
+            </div>
+
+            <!-- Revelación: ejemplo visual de cómo mover el filtro gradual -->
+            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:0.65rem 0.9rem; margin-bottom:0.85rem; font-size:0.84rem;">
+              <strong>💡 Guía rápida de filtro:</strong> Desliza el control de remuneración mínima (en Soles) para filtrar ofertas en tiempo real o haz clic en <strong>"⭐ Guardar en Favoritos"</strong> en un solo paso.
+            </div>
+
+            <div class="filter-bar">
+              <div class="form-group">
+                <label for="s2-salary">Salario mínimo: <span id="s2-salary-val" style="color:var(--color-accent-10);">S/ 4,500</span></label>
+                <input type="range" id="s2-salary" min="3500" max="11000" step="500" value="4500" oninput="updateSeg2Salary(this.value)" />
+              </div>
+              <div class="form-group">
+                <label for="s2-modality">Modalidad de trabajo</label>
+                <select id="s2-modality" onchange="renderSeg2Jobs()">
+                  <option value="todas">Todas (Remoto, Híbrido, Presencial)</option>
+                  <option value="Remoto">Remoto</option>
+                  <option value="Híbrido">Híbrido (Lima)</option>
+                  <option value="Presencial">Presencial</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s2-sort">Ordenar por</label>
+                <select id="s2-sort" onchange="renderSeg2Jobs()">
+                  <option value="match">Mayor afinidad técnica</option>
+                  <option value="salary-desc">Mayor remuneración (S/)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="s2-jobs-container" class="uni-grid"></div>
+          </div>
+
+          <!-- Comparador de Oportunidades (Objetos con atributos comparables) -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">⚖️ Comparador de Oportunidades Seleccionadas</h3>
+              <span class="tag tag-blue">Compara salario, modalidad, ubicación y crecimiento</span>
+            </div>
+            <div class="compare-table-wrapper">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Criterio / Atributo</th>
+                    <th>Senior UX Researcher — BCP</th>
+                    <th>Product Designer Lead — Interbank</th>
+                    <th>Arquitecto Frontend — Rimac</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Remuneración Mensual</strong></td>
+                    <td>S/ 8,500 + Bono anual</td>
+                    <td>S/ 9,200 + EPS 100%</td>
+                    <td>S/ 7,800 + Utilidades</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Modalidad y Ubicación</strong></td>
+                    <td>Híbrido (La Molina, Lima)</td>
+                    <td>Híbrido (San Isidro, Lima)</td>
+                    <td>100% Remoto (Perú)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Crecimiento Profesional</strong></td>
+                    <td>Línea de carrera a Chapter Lead</td>
+                    <td>Presupuesto S/ 3,000/año en cursos</td>
+                    <td>Certificaciones Cloud incluidas</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cierre de Postulación</strong></td>
+                    <td><span class="tag tag-amber">Vence en 2 días</span></td>
+                    <td>Vence en 9 días</td>
+                    <td>Vence en 14 días</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Lateral: Favoritos con Recordatorios + Chatbot IA -->
+        <aside>
+          <!-- Apartado Favoritos (Visibilidad del estado + Autonomía) -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">⭐ Mis Favoritos (<span id="fav-count">0</span>)</h3>
+              <button class="btn btn-outline btn-sm" onclick="undoLastRemovedFav()" id="btn-undo-fav" style="display:none;">↩️ Restaurar quitada</button>
+            </div>
+            <p style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:0.65rem;">
+              Recibe alertas antes de la fecha límite. Puedes cambiar prioridad, añadir notas personales o quitar ofertas.
+            </p>
+            <div id="s2-fav-history" style="font-size:0.78rem; color:var(--color-warning); margin-bottom:0.5rem;"></div>
+            <div id="s2-fav-list" aria-live="polite"></div>
+          </div>
+
+          <!-- Simulación de IA: Chatbot Asistente Profesional -->
+          <div class="ai-box" aria-label="Simulación de IA: Chatbot Profesional">
+            <span class="ai-badge">🤖 Simulación de IA · Asistente Chatbot</span>
+            <p style="font-size: 0.85rem; margin-bottom: 0.6rem;">
+              Te ayuda a autocompletar tu CV, comparar beneficios o consultar requisitos ocultos. <strong>Solo se activa cuando tú lo inicias.</strong>
+            </p>
+
+            <div id="chat-start-area">
+              <button class="btn btn-accent btn-sm" onclick="startChatbot()">💬 Iniciar Conversación</button>
+            </div>
+
+            <div id="chat-active-area" style="display:none;">
+              <div class="chat-window" id="chat-messages" aria-live="polite"></div>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+                <button class="btn btn-outline btn-sm" onclick="sendQuickChat('¿Qué oferta paga mejor neto en Lima?')">💰 Mejor salario</button>
+                <button class="btn btn-outline btn-sm" onclick="sendQuickChat('Autocompletar CV con mis datos')">📄 Autocompletar CV</button>
+              </div>
+              <form onsubmit="handleChatSubmit(event)" style="display:flex; gap:0.4rem;">
+                <input type="text" id="chat-input" placeholder="Escribe tu consulta..." aria-label="Mensaje para el chatbot" style="flex:1;" />
+                <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+              </form>
+              <div class="ai-actions">
+                <button class="btn btn-accent btn-sm" onclick="acceptChatSuggestion()">✅ Aceptar sugerencia en CV</button>
+                <button class="btn btn-outline btn-sm" onclick="closeChatbot()">✖ Cerrar chat</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PANTALLA 3: SEGMENTO 3 — PERSONAS INTERESADAS EN CAMBIAR DE SECTOR
+         ======================================================================== -->
+    <section id="panel-seg3" class="screen-section" role="tabpanel" aria-labelledby="tab-seg3">
+      <div class="segment-banner">
+        <div>
+          <h2>Segmento 3: Cambio de Sector Laboral</h2>
+          <p>Matcher CV de habilidades transferibles, glosario interactivo de términos técnicos (keywords) y trayectoria verificada de empresas.</p>
+        </div>
+        <div class="hci-pills">
+          <span class="hci-pill">AI: Revelación progresiva</span>
+          <span class="hci-pill">Usabilidad: Visibilidad de progreso</span>
+          <span class="hci-pill">Interacción: Consistencia estructural</span>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Columna Principal -->
+        <div>
+          <!-- Matcher CV y Filtros -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🎯 Matcher CV: Empleos Compatibles en Nuevos Sectores</h3>
+              <button class="btn btn-outline btn-sm" onclick="openHelpModal('seg3')">❓ Problemas al subir CV</button>
+            </div>
+
+            <div class="filter-bar">
+              <div class="form-group">
+                <label for="s3-origin">Tu sector de origen</label>
+                <select id="s3-origin" onchange="runMatcherCV()">
+                  <option value="educacion">Educación / Docencia → EdTech / UX Writing</option>
+                  <option value="banca">Operaciones Bancarias → Gestión de Producto / Fintech</option>
+                  <option value="ingenieria">Ingeniería Industrial → Analítica de Datos / Operaciones Tech</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s3-target">Sector destino</label>
+                <select id="s3-target" onchange="runMatcherCV()">
+                  <option value="todos">Todos los sectores compatibles</option>
+                  <option value="Tecnología / EdTech">Tecnología / EdTech</option>
+                  <option value="Fintech">Fintech</option>
+                  <option value="E-commerce">E-commerce</option>
+                </select>
+              </div>
+              <div class="form-group" style="flex:0;">
+                <button class="btn btn-primary" onclick="runMatcherCV()">🔄 Recalcular Match</button>
+              </div>
+            </div>
+
+            <!-- Barra de progreso visible (Visibilidad del estado del sistema) -->
+            <div id="s3-progress-wrap" style="margin-bottom: 1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.83rem; font-weight:700;">
+                <span id="s3-progress-label">Análisis de habilidades transferibles completado</span>
+                <span id="s3-progress-pct" style="color:var(--color-accent-10);">100%</span>
+              </div>
+              <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                <div class="progress-bar-fill" id="s3-progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Lista de empleos sugeridos con estructura consistente -->
+            <div id="s3-jobs-list"></div>
+          </div>
+        </div>
+
+        <!-- Columna Lateral: Escáner Inteligente de CV (Simulación de IA) -->
+        <aside>
+          <div class="ai-box" aria-label="Simulación de IA: Escáner Inteligente de CV">
+            <span class="ai-badge">🤖 Simulación de IA · Escáner Inteligente CV</span>
+            <p style="font-size: 0.86rem; margin-bottom: 0.65rem;">
+              Escanea tu CV (archivo o cámara) para detectar habilidades transferibles hacia otros rubros sin llenar formularios extensos.
+            </p>
+
+            <div style="background:#FFFFFF; border:1px dashed var(--color-header-30); border-radius:8px; padding:0.85rem; text-align:center; margin-bottom:0.7rem;">
+              <p style="font-size:0.82rem; color:var(--color-text-muted); margin-bottom:0.55rem;">
+                Selecciona cómo deseas proporcionar tu CV (Control total):
+              </p>
+              <div style="display:flex; gap:0.45rem; justify-content:center; flex-wrap:wrap;">
+                <button class="btn btn-accent btn-sm" onclick="simulateCVScan('camara')">📷 Escanear con cámara</button>
+                <button class="btn btn-outline btn-sm" onclick="simulateCVScan('archivo')">📎 Cargar PDF / Texto</button>
+              </div>
+            </div>
+
+            <div id="s3-ai-scan-result" aria-live="polite">
+              <div class="ai-suggestion-item">
+                <strong style="font-size:0.85rem; color:var(--color-header-30);">Habilidades detectadas (Ejemplo activo):</strong>
+                <ul style="font-size:0.82rem; margin:0.4rem 0 0.4rem 1.1rem;">
+                  <li>Comunicación estructurada y empatía → <strong>UX Research</strong></li>
+                  <li>Planificación curricular → <strong>Product Management</strong></li>
+                  <li>Análisis de indicadores → <strong>Business Analytics</strong></li>
+                </ul>
+                <div class="ai-actions">
+                  <button class="btn btn-primary btn-sm" onclick="acceptScanSkills()">✅ Aceptar habilidades</button>
+                  <button class="btn btn-outline btn-sm" onclick="adjustScanSkills()">✏️ Ajustar</button>
+                  <button class="btn btn-outline btn-sm" onclick="rejectScanSkills()">✖ Rechazar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registro de búsqueda (Sé consistente / Privacidad) -->
+          <div class="card" style="margin-top: 1.2rem;">
+            <h3 class="card-title" style="font-size:0.95rem; margin-bottom:0.4rem;">🔒 Control de Privacidad y Registro</h3>
+            <p style="font-size:0.82rem; color:var(--color-text-muted);">
+              Tus documentos académicos y antecedentes solo son visibles para las empresas a las que decides postular explícitamente.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE AYUDA Y DOCUMENTACIÓN (Usabilidad: Ayuda y Documentación) -->
+  <div class="modal-backdrop" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 id="help-modal-title" style="color:var(--color-header-30);">Ayuda y Documentación</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeHelpModal()" aria-label="Cerrar ventana de ayuda">✖</button>
+      </div>
+      <div id="help-modal-body" style="font-size:0.9rem; color:var(--color-text-main);"></div>
+      <div style="margin-top:1rem; text-align:right;">
+        <button class="btn btn-primary btn-sm" onclick="closeHelpModal()">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST (Visibilidad del estado del sistema) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    Conecta Empleo · Prototipo UX/UI Accesible (HCI 1ASI0784) · Paleta 60% Gris Nube (#F4F6F9) · 30% Azul Institucional (#1E3A5F) / Blanco (#FFFFFF) · 10% Ámbar Dorado (#D97706)
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       DATOS SIMULADOS REALISTAS DEL PERÚ (SOLES S/)
+       ========================================================================== */
+    const state = {
+      visitedIds: new Set(),
+      seg1Jobs: [
+        {
+          id: "j1-1",
+          title: "Practicante Preprofesional de Desarrollo Web",
+          company: "Interbank Tech",
+          uni: "UPC",
+          uniPeers: "34 compañeros de UPC trabajan aquí",
+          exp: "sin-exp",
+          expLabel: "Sin experiencia previa",
+          salary: "S/ 1,350 / mes",
+          trust: "Enlace oficial verificado · HTTPS seguro",
+          career: "Ingeniería de Software / Sistemas"
+        },
+        {
+          id: "j1-2",
+          title: "Trainee UX/UI & Accesibilidad Digital",
+          company: "BCP Centro de Innovación",
+          uni: "PUCP",
+          uniPeers: "28 compañeros de PUCP y UPC",
+          exp: "sin-exp",
+          expLabel: "Primer empleo / Sin experiencia",
+          salary: "S/ 1,500 / mes",
+          trust: "Portal verificado · Respuesta en < 7 días",
+          career: "Diseño / Ingeniería de Sistemas"
+        },
+        {
+          id: "j1-3",
+          title: "Practicante de Analítica de Datos",
+          company: "Alicorp",
+          uni: "UNMSM",
+          uniPeers: "19 compañeros de UNMSM y UPC",
+          exp: "practicas",
+          expLabel: "Prácticas Preprofesionales",
+          salary: "S/ 1,400 / mes",
+          trust: "Enlace oficial verificado",
+          career: "Ingeniería Industrial / Datos"
+        },
+        {
+          id: "j1-4",
+          title: "Junior QA & Soporte de Aplicaciones",
+          company: "NTT DATA Perú",
+          uni: "UPC",
+          uniPeers: "42 compañeros de UPC contratados",
+          exp: "sin-exp",
+          expLabel: "Sin experiencia · Capacitación pagada",
+          salary: "S/ 1,800 / mes",
+          trust: "Enlace oficial verificado",
+          career: "Ingeniería de Software"
+        }
+      ],
+      seg1Courses: [
+        {
+          id: "c1-1",
+          title: "Fundamentos de UX/UI y Figma desde Cero",
+          provider: "Programa Conecta Empleo + Coursera",
+          cost: "Gratuito (Certificado incluido)",
+          deadline: "Inscripción abierta hasta el 20 Dic",
+          benefit: "Aumenta +35% compatibilidad con vacantes Trainee UX"
+        },
+        {
+          id: "c1-2",
+          title: "Desarrollo Frontend Moderno (HTML, CSS, JS)",
+          provider: "Udemy Becas Perú",
+          cost: "Gratuito con correo universitario",
+          deadline: "Cierra en 5 días",
+          benefit: "Portafolio práctico listo para primer empleo"
+        },
+        {
+          id: "c1-3",
+          title: "SQL y Power BI para Análisis Empresarial",
+          provider: "MTPE Capacita Perú",
+          cost: "Gratuito · 24 horas",
+          deadline: "Inicio lunes próximo",
+          benefit: "Requisito clave en 70% de prácticas corporativas"
+        }
+      ],
+      seg2Jobs: [
+        {
+          id: "j2-1",
+          title: "Senior UX Researcher",
+          company: "BCP",
+          salaryNum: 8500,
+          salaryText: "S/ 8,500 / mes",
+          modality: "Híbrido",
+          location: "La Molina, Lima",
+          match: 96,
+          deadlineDays: 2,
+          skills: "Design Thinking, Pruebas de Usabilidad, Figma"
+        },
+        {
+          id: "j2-2",
+          title: "Product Designer Lead",
+          company: "Interbank",
+          salaryNum: 9200,
+          salaryText: "S/ 9,200 / mes",
+          modality: "Híbrido",
+          location: "San Isidro, Lima",
+          match: 92,
+          deadlineDays: 9,
+          skills: "Design Systems, Liderazgo UX, Métricas"
+        },
+        {
+          id: "j2-3",
+          title: "Arquitecto Frontend Accesible",
+          company: "Rimac Seguros",
+          salaryNum: 7800,
+          salaryText: "S/ 7,800 / mes",
+          modality: "Remoto",
+          location: "100% Remoto (Perú)",
+          match: 89,
+          deadlineDays: 14,
+          skills: "WCAG 2.2, React, Arquitectura Web"
+        },
+        {
+          id: "j2-4",
+          title: "Especialista en Investigación de Mercado",
+          company: "Falabella Perú",
+          salaryNum: 5500,
+          salaryText: "S/ 5,500 / mes",
+          modality: "Presencial",
+          location: "San Isidro, Lima",
+          match: 84,
+          deadlineDays: 5,
+          skills: "Benchmarking, Encuestas, Power BI"
+        }
+      ],
+      favorites: [
+        {
+          id: "j2-1",
+          title: "Senior UX Researcher — BCP",
+          deadlineDays: 2,
+          priority: "Alta",
+          note: "Revisar portafolio antes de enviar"
+        }
+      ],
+      removedFavs: [],
+      seg3Jobs: [
+        {
+          id: "j3-1",
+          title: "Diseñador Instruccional Digital",
+          company: "Crehana Perú",
+          sector: "Tecnología / EdTech",
+          originFit: "educacion",
+          matchPct: 91,
+          salary: "S/ 4,800 / mes",
+          summary: "Transforma contenidos académicos en experiencias interactivas digitales.",
+          keywords: [
+            { term: "LMS", meaning: "Sistema de Gestión de Aprendizaje (ej. Canvas, Moodle) donde se alojan los cursos virtuales." },
+            { term: "Storyboarding", meaning: "Guion visual paso a paso que organiza pantallas, textos y actividades antes de programar." }
+          ],
+          companyHistory: "Fundada en Lima en 2015. Clima laboral 4.4/5. Sin conflictos laborales registrados; equipo remoto flexible."
+        },
+        {
+          id: "j3-2",
+          title: "Analista de Experiencia de Cliente (CX)",
+          company: "Yape",
+          sector: "Fintech",
+          originFit: "banca",
+          matchPct: 88,
+          salary: "S/ 5,400 / mes",
+          summary: "Analiza recorridos de usuarios en pagos móviles y propone mejoras de flujo.",
+          keywords: [
+            { term: "Customer Journey", meaning: "Mapa de todos los pasos y emociones que vive un usuario desde que abre la app hasta completar un pago." },
+            { term: "NPS", meaning: "Indicador que mide qué tan dispuestos están los usuarios a recomendar el servicio (escala -100 a +100)." }
+          ],
+          companyHistory: "Ecosistema financiero líder en Perú (+15M usuarios). Alta estabilidad y cultura ágil enfocada en usabilidad."
+        },
+        {
+          id: "j3-3",
+          title: "Coordinador de Operaciones Logísticas Digitales",
+          company: "Mercado Libre Perú",
+          sector: "E-commerce",
+          originFit: "ingenieria",
+          matchPct: 86,
+          salary: "S/ 5,200 / mes",
+          summary: "Optimiza tiempos de entrega y tableros de control usando tu base en procesos.",
+          keywords: [
+            { term: "SLA", meaning: "Acuerdo de Nivel de Servicio: tiempo máximo prometido para entregar un pedido al cliente." },
+            { term: "KPI", meaning: "Indicador Clave de Desempeño para medir si un proceso cumple su meta diaria." }
+          ],
+          companyHistory: "Operación consolidada en Lima y provincias desde 2019. Clima laboral 4.5/5, capacitación continua."
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       NAVEGACIÓN Y ACCESIBILIDAD
+       ========================================================================== */
+    function switchSegment(segId) {
+      document.querySelectorAll(".segment-tab").forEach(tab => {
+        const isSelected = tab.id === "tab-" + segId;
+        tab.setAttribute("aria-selected", isSelected);
+      });
+      document.querySelectorAll(".screen-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === "panel-" + segId);
+      });
+      showToast("Vista cambiada a: " + document.getElementById("tab-" + segId).textContent.trim());
+    }
+
+    function toggleContrast() {
+      const active = document.body.classList.toggle("high-contrast");
+      document.getElementById("btn-contrast").setAttribute("aria-pressed", active);
+      showToast(active ? "Modo alto contraste activado" : "Modo alto contraste desactivado");
+    }
+
+    function toggleTextSize() {
+      const active = document.body.classList.toggle("large-text");
+      document.getElementById("btn-textsize").setAttribute("aria-pressed", active);
+      showToast(active ? "Tamaño de texto ampliado" : "Tamaño de texto estándar");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 3400);
+    }
+
+    function markVisited(id, label) {
+      state.visitedIds.add(id);
+      renderSeg1();
+      showToast("⏳ Cargando recurso verificado: " + label);
+    }
+
+    /* ==========================================================================
+       RENDERIZADO SEGMENTO 1: ESTUDIANTES UNIVERSITARIOS
+       ========================================================================== */
+    function filterSeg1() {
+      renderSeg1();
+    }
+
+    function renderSeg1() {
+      const uniFilter = document.getElementById("s1-uni").value;
+      const expFilter = document.getElementById("s1-exp").value;
+      const careerQuery = document.getElementById("s1-career").value.toLowerCase().trim();
+
+      const filteredJobs = state.seg1Jobs.filter(job => {
+        const matchUni = uniFilter === "todas" || job.uni === uniFilter;
+        const matchExp = expFilter === "todos" || job.exp === expFilter;
+        const matchCareer = !careerQuery || job.title.toLowerCase().includes(careerQuery) || job.career.toLowerCase().includes(careerQuery);
+        return matchUni && matchExp && matchCareer;
+      });
+
+      const jobsContainer = document.getElementById("s1-jobs-list");
+      if (filteredJobs.length === 0) {
+        jobsContainer.innerHTML = "<p>No se encontraron vacantes con esos filtros. Prueba ampliando la universidad o carrera.</p>";
+      } else {
+        jobsContainer.innerHTML = filteredJobs.map(job => {
+          const isVisited = state.visitedIds.has(job.id);
+          return `
+            <article class="job-item ${isVisited ? "visited" : ""}">
+              <div>
+                <div style="display:flex; justify-content:space-between; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+                  <span class="tag tag-blue">🎓 ${job.uniPeers}</span>
+                  ${isVisited ? '<span class="tag tag-amber">👁️ Visitado</span>' : ""}
+                </div>
+                <h4 style="font-size:1rem; color:var(--color-header-30); margin-bottom:0.2rem;">${job.title}</h4>
+                <p style="font-size:0.86rem; font-weight:600;">${job.company} · <span style="color:var(--color-accent-10);">${job.salary}</span></p>
+                <p style="font-size:0.8rem; color:var(--color-text-muted); margin-top:0.25rem;">${job.expLabel} · ${job.career}</p>
+              </div>
+              <div>
+                <div class="trust-indicator" style="margin-bottom:0.5rem;">🛡️ ${job.trust}</div>
+                <button class="btn btn-primary btn-sm" style="width:100%;" onclick="markVisited('${job.id}', '${job.title}')">
+                  Ver detalle y postular
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      const coursesContainer = document.getElementById("s1-courses-list");
+      coursesContainer.innerHTML = state.seg1Courses.map(course => {
+        const isVisited = state.visitedIds.has(course.id);
+        return `
+          <article class="job-item course-item ${isVisited ? "visited" : ""}">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+                <span class="tag tag-green">${course.cost}</span>
+                ${isVisited ? '<span class="tag tag-amber">👁️ Visitado</span>' : ""}
+              </div>
+              <h4 style="font-size:0.96rem; color:var(--color-header-30); margin-bottom:0.25rem;">${course.title}</h4>
+              <p style="font-size:0.82rem; color:var(--color-text-muted);">${course.provider}</p>
+              <p style="font-size:0.8rem; margin-top:0.35rem;"><strong>Ciclo:</strong> ${course.deadline}</p>
+              <p style="font-size:0.8rem; color:var(--color-success);"><strong>Beneficio:</strong> ${course.benefit}</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="markVisited('${course.id}', '${course.title}')">
+              Ir al curso externo ↗
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* Simulación de IA Segmento 1 */
+    function toggleSeg1AIConfig() {
+      const cfg = document.getElementById("s1-ai-config");
+      cfg.style.display = cfg.style.display === "none" ? "block" : "none";
+    }
+
+    function runSeg1AI() {
+      const criteria = document.getElementById("s1-ai-criteria").value;
+      const messages = {
+        remoto: "Basado en tu perfil universitario y modalidad híbrida: <strong>Trainee UX/UI en BCP</strong> (S/ 1,500, sin experiencia) + curso gratuito de Figma.",
+        sueldo: "Basado en expectativa salarial > S/ 1,300: <strong>Junior QA en NTT DATA Perú</strong> (S/ 1,800, 42 compañeros de tu universidad).",
+        certificacion: "Ruta con certificación incluida: <strong>SQL y Power BI (MTPE)</strong> + <strong>Practicante de Datos en Alicorp</strong>."
+      };
+      document.getElementById("s1-ai-output").innerHTML = `
+        <div class="ai-suggestion-item">
+          <p style="font-size:0.84rem;">${messages[criteria]}</p>
+          <div class="ai-actions">
+            <button class="btn btn-primary btn-sm" onclick="showToast('✅ Recomendación de IA aplicada a tus filtros')">✅ Aceptar</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleSeg1AIConfig()">✏️ Ajustar</button>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('s1-ai-output').innerHTML='<p style=font-size:0.82rem;>Sugerencia descartada. Tú mantienes el control.</p>'">✖ Rechazar</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDERIZADO SEGMENTO 2: PROFESIONALES CON EXPERIENCIA
+       ========================================================================== */
+    function updateSeg2Salary(val) {
+      document.getElementById("s2-salary-val").textContent = "S/ " + Number(val).toLocaleString("es-PE");
+      renderSeg2Jobs();
+    }
+
+    function renderSeg2Jobs() {
+      const minSalary = Number(document.getElementById("s2-salary").value);
+      const modality = document.getElementById("s2-modality").value;
+      const sort = document.getElementById("s2-sort").value;
+
+      let list = state.seg2Jobs.filter(j => {
+        const okSal = j.salaryNum >= minSalary;
+        const okMod = modality === "todas" || j.modality === modality;
+        return okSal && okMod;
+      });
+
+      if (sort === "salary-desc") {
+        list.sort((a, b) => b.salaryNum - a.salaryNum);
+      } else {
+        list.sort((a, b) => b.match - a.match);
+      }
+
+      const container = document.getElementById("s2-jobs-container");
+      if (list.length === 0) {
+        container.innerHTML = "<p>Ninguna oferta supera ese salario mínimo con la modalidad elegida. Reduce el filtro gradual.</p>";
+        return;
+      }
+
+      container.innerHTML = list.map(job => {
+        const isFav = state.favorites.some(f => f.id === job.id);
+        return `
+          <article class="job-item">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                <span class="tag tag-green">${job.match}% afinidad técnica</span>
+                <span class="tag tag-amber">⏳ Cierra en ${job.deadlineDays}d</span>
+              </div>
+              <h4 style="font-size:1rem; color:var(--color-header-30);">${job.title}</h4>
+              <p style="font-size:0.88rem; font-weight:700;">${job.company} · <span style="color:var(--color-accent-10);">${job.salaryText}</span></p>
+              <p style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;">📍 ${job.modality} (${job.location})</p>
+              <p style="font-size:0.8rem; margin-top:0.25rem;"><strong>Skills:</strong> ${job.skills}</p>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button class="btn ${isFav ? "btn-accent" : "btn-outline"} btn-sm" style="flex:1;" onclick="addFavorite('${job.id}')">
+                ${isFav ? "⭐ En Favoritos" : "☆ Guardar en Favoritos"}
+              </button>
+              <button class="btn btn-primary btn-sm" onclick="showToast('📄 Postulación rápida enviada con tu CV pre-cargado')">
+                Postular
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addFavorite(jobId) {
+      const exists = state.favorites.find(f => f.id === jobId);
+      if (exists) {
+        showToast("Esta oferta ya está en tu lista de Favoritos.");
+        return;
+      }
+      const job = state.seg2Jobs.find(j => j.id === jobId);
+      state.favorites.push({
+        id: job.id,
+        title: `${job.title} — ${job.company}`,
+        deadlineDays: job.deadlineDays,
+        priority: "Media",
+        note: ""
+      });
+      renderFavorites();
+      renderSeg2Jobs();
+      showToast("⭐ Oferta agregada a Favoritos en 1 clic.");
+    }
+
+    function removeFavorite(jobId) {
+      const idx = state.favorites.findIndex(f => f.id === jobId);
+      if (idx > -1) {
+        const [removed] = state.favorites.splice(idx, 1);
+        state.removedFavs.push(removed);
+        renderFavorites();
+        renderSeg2Jobs();
+        showToast("Oferta quitada de Favoritos. Puedes restaurarla cuando quieras.");
+      }
+    }
+
+    function undoLastRemovedFav() {
+      if (state.removedFavs.length > 0) {
+        const restored = state.removedFavs.pop();
+        state.favorites.push(restored);
+        renderFavorites();
+        renderSeg2Jobs();
+        showToast("↩️ Oferta restaurada a Favoritos.");
+      }
+    }
+
+    function updateFavNote(jobId, noteText) {
+      const item = state.favorites.find(f => f.id === jobId);
+      if (item) {
+        item.note = noteText;
+        showToast("📝 Nota personal guardada en la oferta.");
+      }
+    }
+
+    function toggleFavPriority(jobId) {
+      const item = state.favorites.find(f => f.id === jobId);
+      if (item) {
+        item.priority = item.priority === "Alta" ? "Normal" : "Alta";
+        renderFavorites();
+      }
+    }
+
+    function renderFavorites() {
+      document.getElementById("fav-count").textContent = state.favorites.length;
+      document.getElementById("btn-undo-fav").style.display = state.removedFavs.length > 0 ? "inline-flex" : "none";
+
+      const historyDiv = document.getElementById("s2-fav-history");
+      if (state.removedFavs.length > 0) {
+        historyDiv.textContent = "Quitadas recientemente: " + state.removedFavs.map(r => r.title).join(", ");
+      } else {
+        historyDiv.textContent = "";
+      }
+
+      const listEl = document.getElementById("s2-fav-list");
+      if (state.favorites.length === 0) {
+        listEl.innerHTML = "<p style='font-size:0.84rem; color:var(--color-text-muted);'>Aún no tienes ofertas guardadas. Haz clic en ☆ en cualquier vacante.</p>";
+        return;
+      }
+
+      listEl.innerHTML = state.favorites.map(fav => `
+        <div class="fav-card ${fav.deadlineDays <= 3 ? "fav-urgent" : ""}">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.4rem;">
+            <strong style="font-size:0.88rem; color:var(--color-header-30);">${fav.title}</strong>
+            <span class="tag ${fav.deadlineDays <= 3 ? "tag-amber" : "tag-blue"}">
+              🔔 Cierra en ${fav.deadlineDays}d
+            </span>
+          </div>
+          <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="toggleFavPriority('${fav.id}')">Prioridad: ${fav.priority}</button>
+            <button class="btn btn-outline btn-sm" onclick="removeFavorite('${fav.id}')">🗑️ Quitar</button>
+          </div>
+          <input type="text" value="${fav.note}" placeholder="Añadir nota personal (ej. contactar reclutador)..."
+                 aria-label="Nota personal para ${fav.title}"
+                 onchange="updateFavNote('${fav.id}', this.value)" style="font-size:0.8rem;" />
+        </div>
+      `).join("");
+    }
+
+    /* Simulación de IA Segmento 2: Chatbot controlado por el usuario */
+    function startChatbot() {
+      document.getElementById("chat-start-area").style.display = "none";
+      document.getElementById("chat-active-area").style.display = "block";
+      const box = document.getElementById("chat-messages");
+      if (box.innerHTML.trim() === "") {
+        box.innerHTML = `<div class="chat-msg bot">Hola 👋 Soy tu asistente de carrera. ¿Quieres comparar remuneraciones en Lima o autocompletar tu CV?</div>`;
+      }
+    }
+
+    function closeChatbot() {
+      document.getElementById("chat-active-area").style.display = "none";
+      document.getElementById("chat-start-area").style.display = "block";
+    }
+
+    function sendQuickChat(text) {
+      const box = document.getElementById("chat-messages");
+      box.innerHTML += `<div class="chat-msg user">${text}</div>`;
+      let reply = "La oferta con mayor remuneración neta es <strong>Product Designer Lead en Interbank (S/ 9,200 + EPS 100%)</strong>.";
+      if (text.includes("Autocompletar")) {
+        reply = "He preparado un resumen con tus 6 años de experiencia en diseño digital y liderazgo de equipos listo para revisar.";
+      }
+      box.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const val = input.value.trim();
+      if (!val) return;
+      sendQuickChat(val);
+      input.value = "";
+    }
+
+    function acceptChatSuggestion() {
+      showToast("✅ Sugerencia del Chatbot aplicada a tu perfil profesional.");
+    }
+
+    /* ==========================================================================
+       RENDERIZADO SEGMENTO 3: CAMBIO DE SECTOR LABORAL
+       ========================================================================== */
+    function runMatcherCV() {
+      const fill = document.getElementById("s3-progress-fill");
+      const pct = document.getElementById("s3-progress-pct");
+      const label = document.getElementById("s3-progress-label");
+
+      fill.style.width = "35%";
+      pct.textContent = "35%";
+      label.textContent = "Analizando habilidades transferibles hacia nuevos sectores...";
+
+      setTimeout(() => {
+        fill.style.width = "100%";
+        pct.textContent = "100%";
+        label.textContent = "Análisis completado · Resultados ordenados por compatibilidad";
+        renderSeg3Jobs();
+      }, 350);
+    }
+
+    function renderSeg3Jobs() {
+      const origin = document.getElementById("s3-origin").value;
+      const target = document.getElementById("s3-target").value;
+
+      const list = state.seg3Jobs.filter(job => {
+        const matchTarget = target === "todos" || job.sector === target;
+        return matchTarget;
+      }).sort((a, b) => (b.originFit === origin ? 1 : 0) - (a.originFit === origin ? 1 : 0));
+
+      const container = document.getElementById("s3-jobs-list");
+      container.innerHTML = list.map(job => `
+        <article class="card" style="margin-bottom:0.9rem; border-left:5px solid var(--color-header-30);">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+            <div>
+              <span class="tag tag-green">${job.matchPct}% compatibilidad con tu CV</span>
+              <span class="tag tag-blue">${job.sector}</span>
+            </div>
+            <strong style="color:var(--color-accent-10);">${job.salary}</strong>
+          </div>
+          <h4 style="font-size:1.05rem; color:var(--color-header-30);">${job.title} — ${job.company}</h4>
+          <p style="font-size:0.88rem; margin:0.35rem 0 0.6rem;">${job.summary}</p>
+
+          <!-- Explicación de Keywords a demanda (Deja al usuario mandar + Revelación) -->
+          <div style="margin-bottom:0.6rem;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--color-text-muted);">Términos clave del sector (haz clic para ver significado): </span>
+            ${job.keywords.map((kw, i) => `
+              <button class="keyword-btn" onclick="toggleKeywordMeaning('${job.id}', ${i})">📖 ${kw.term}</button>
+            `).join(" ")}
+            <div id="kw-box-${job.id}" style="display:none;" class="keyword-glossary-card" aria-live="polite"></div>
+          </div>
+
+          <!-- Trayectoria de la empresa siempre en la misma ubicación (Consistencia) -->
+          <div class="company-history-drawer">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <button class="btn btn-outline btn-sm" onclick="toggleCompanyHistory('${job.id}')">
+                🏢 Ver historial y clima de ${job.company}
+              </button>
+              <button class="btn btn-primary btn-sm" onclick="showToast('✅ Postulación enviada a ${job.company} con tus habilidades transferibles')">
+                Postular con Matcher CV
+              </button>
+            </div>
+            <div id="history-${job.id}" style="display:none; margin-top:0.55rem; color:var(--color-text-main);">
+              <strong>Trayectoria verificada:</strong> ${job.companyHistory}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function toggleKeywordMeaning(jobId, kwIndex) {
+      const job = state.seg3Jobs.find(j => j.id === jobId);
+      const kw = job.keywords[kwIndex];
+      const box = document.getElementById("kw-box-" + jobId);
+      box.style.display = "block";
+      box.innerHTML = `<strong>${kw.term}:</strong> ${kw.meaning}`;
+    }
+
+    function toggleCompanyHistory(jobId) {
+      const el = document.getElementById("history-" + jobId);
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    /* Simulación de IA Segmento 3: Escáner Inteligente */
+    function simulateCVScan(mode) {
+      const res = document.getElementById("s3-ai-scan-result");
+      const modeText = mode === "camara"
+        ? "📷 Cámara activada (simulación): documento capturado con nitidez."
+        : "📎 Archivo PDF procesado en local sin compartir datos externos.";
+      res.innerHTML = `
+        <div class="ai-suggestion-item">
+          <p style="font-size:0.8rem; color:var(--color-success); font-weight:700; margin-bottom:0.35rem;">${modeText}</p>
+          <strong style="font-size:0.85rem;">Habilidades transferibles extraídas:</strong>
+          <ul style="font-size:0.82rem; margin:0.35rem 0 0.45rem 1.1rem;">
+            <li>Gestión de proyectos y cronogramas → <strong>Scrum / Product Ops</strong></li>
+            <li>Redacción y síntesis → <strong>UX Writing / Contenidos</strong></li>
+          </ul>
+          <div class="ai-actions">
+            <button class="btn btn-primary btn-sm" onclick="acceptScanSkills()">✅ Aceptar</button>
+            <button class="btn btn-outline btn-sm" onclick="adjustScanSkills()">✏️ Ajustar</button>
+            <button class="btn btn-outline btn-sm" onclick="rejectScanSkills()">✖ Rechazar</button>
+          </div>
+        </div>
+      `;
+      runMatcherCV();
+    }
+
+    function acceptScanSkills() {
+      showToast("✅ Habilidades confirmadas y aplicadas al Matcher CV.");
+    }
+
+    function adjustScanSkills() {
+      showToast("✏️ Modo edición: puedes cambiar tu sector de origen en el filtro superior.");
+      document.getElementById("s3-origin").focus();
+    }
+
+    function rejectScanSkills() {
+      document.getElementById("s3-ai-scan-result").innerHTML =
+        "<p style='font-size:0.82rem; color:var(--color-text-muted);'>Lectura descartada. Puedes volver a escanear o elegir tu sector manualmente.</p>";
+    }
+
+    /* ==========================================================================
+       MODAL DE AYUDA Y DOCUMENTACIÓN (USABILIDAD)
+       ========================================================================== */
+    function openHelpModal(seg) {
+      const content = {
+        seg1: `<p><strong>¿Problemas al abrir cursos o postulaciones externas?</strong></p>
+               <ul style="margin:0.5rem 0 0 1.2rem;">
+                 <li>Todos los enlaces marcados con escudo verde son portales oficiales verificados.</li>
+                 <li>Si una página externa demora, espera el aviso <em>"Cargando recurso verificado"</em> o abre el enlace en una pestaña nueva.</li>
+               </ul>`,
+        seg2: `<p><strong>¿No recibes recordatorios push de tus Favoritos?</strong></p>
+               <ul style="margin:0.5rem 0 0 1.2rem;">
+                 <li>Verifica que las notificaciones del navegador estén permitidas para <strong>Conecta Empleo</strong>.</li>
+                 <li>Las ofertas que vencen en menos de 3 días se resaltan automáticamente en color ámbar.</li>
+               </ul>`,
+        seg3: `<p><strong>¿Problemas al cargar o escanear tu CV?</strong></p>
+               <ul style="margin:0.5rem 0 0 1.2rem;">
+                 <li>Si tu archivo PDF pesa más de 5 MB o no se lee bien con cámara, usa el selector <strong>"Tu sector de origen"</strong> para filtrar sin subir archivos.</li>
+               </ul>`
+      };
+      document.getElementById("help-modal-body").innerHTML = content[seg];
+      document.getElementById("help-modal").classList.add("open");
+    }
+
+    function closeHelpModal() {
+      document.getElementById("help-modal").classList.remove("open");
+    }
+
+    /* Inicialización */
+    renderSeg1();
+    renderSeg2Jobs();
+    renderFavorites();
+    renderSeg3Jobs();
+  </script>
+</body>
+</html>
